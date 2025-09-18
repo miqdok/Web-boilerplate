@@ -1,21 +1,1047 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teachinder</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="container">
+    <header class="header">
+      <div class="header__top">
+        <div class="header__logo">Teachinder</div>
+        <div class="header__actions">
+          <div class="header__search">
+            <input type="text" placeholder="Name, note or age to search" />
+            <button class="button">Search</button>
+          </div>
+        </div>
+      </div>
+      <div class="header__bottom">
+        <nav class="nav">
+          <a href="#teachers" class="nav__item">Teachers</a>
+          <a href="#statistics" class="nav__item">Statistics</a>
+          <a href="#favorites" class="nav__item">Favorites</a>
+          <a href="#about" class="nav__item">About</a>
+        </nav>
+        <button class="button button--lg" id="add-teacher-btn-modal">
+          Add teacher
+        </button>
+      </div>
+    </header>
+    <hr />
+    <section class="teachers" id="teachers">
+      <h2 class="teachers__title">Top Teachers</h2>
+      <div class="teachers__filters">
+        <label class="teachers__label">
+          Age
+          <select class="teachers__filter teachers__filter--age">
+            <option>18-31</option>
+            <option>32-45</option>
+            <option>46+</option>
+          </select>
+        </label>
+        <span class="teachers__separator"></span>
+        <label class="teachers__label">
+          Region
+          <select class="teachers__filter teachers__filter--region">
+            <option>Europe</option>
+            <option>Asia</option>
+            <option>America</option>
+          </select>
+        </label>
+        <span class="teachers__separator"></span>
+        <label class="teachers__label">
+          Sex
+          <select class="teachers__filter teachers__filter--sex">
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </label>
+        <span class="teachers__separator"></span>
+        <label class="teachers__checkbox">
+          <input type="checkbox" /> Only with photo
+        </label>
+        <span class="teachers__separator"></span>
+        <label class="teachers__checkbox">
+          <input type="checkbox" /> Only favorites
+        </label>
+      </div>
+      <div class="teachers__list">
+        <div
+          class="card-teacher"
+          data-name="Ihor"
+          data-surname="Tkachuk"
+          data-subject="Chemistry"
+          data-country="Ukraine"
+          data-city="Kyiv"
+          data-age="35"
+          data-sex="Male"
+          data-email="ihor_tkachuk@domain.com"
+          data-phone="+380964993252"
+          data-notes="Experienced chemistry teacher with a passion for interactive learning."
+          data-image="./images/person1.jpg"
+        >
+          <div class="card-teacher__photo">
+            <div class="card-teacher__photo-image-wrapper">
+              <img
+                class="card-teacher__photo-image"
+                src="./images/person1.jpg"
+                alt="The photo of Ihor Tkachuk"
+              />
+            </div>
+          </div>
+          <div class="card-teacher__info">
+            <div class="card-teacher__name">
+              <span>Ihor</span><br /><span>Tkachuk</span>
+            </div>
+            <div class="card-teacher__subject">Chemistry</div>
+            <div class="card-teacher__country">Ukraine</div>
+          </div>
+        </div>
+        <div
+          class="card-teacher"
+          data-name="Pragg"
+          data-surname="Rameshbabu"
+          data-subject="Chess"
+          data-country="India"
+          data-city="Chennai"
+          data-age="32"
+          data-sex="Male"
+          data-email="pragg@domain.com"
+          data-phone="+919876543210"
+          data-notes="Grandmaster and chess prodigy."
+          data-image="./images/person2.jpg"
+        >
+          <div class="card-teacher__photo">
+            <div class="card-teacher__photo-image-wrapper">
+              <img
+                class="card-teacher__photo-image"
+                src="./images/person2.jpg"
+                alt="The photo of Pragg Rameshbabu"
+              />
+            </div>
+          </div>
+          <div class="card-teacher__info">
+            <div class="card-teacher__name">
+              <span>Pragg</span><br /><span>Rameshbabu</span>
+            </div>
+            <div class="card-teacher__subject">Chess</div>
+            <div class="card-teacher__country">India</div>
+          </div>
+        </div>
+        <div
+          class="card-teacher"
+          data-name="Floor"
+          data-surname="Jansen"
+          data-subject="Vocal"
+          data-country="Denmark"
+          data-city="Copenhagen"
+          data-age="26"
+          data-sex="Female"
+          data-email="floor@domain.com"
+          data-phone="+4512345678"
+          data-notes="Lead vocalist of Nightwish, with a powerful and versatile voice."
+          data-image="./images/person3.jpg"
+        >
+          <div class="card-teacher__photo card-teacher__photo--star">
+            <div class="card-teacher__photo-image-wrapper">
+              <img
+                class="card-teacher__photo-image"
+                src="./images/person3.jpg"
+                alt="The photo of Floor Jansen"
+              />
+            </div>
+          </div>
+          <div class="card-teacher__info">
+            <div class="card-teacher__name">
+              <span>Floor</span><br /><span>Jansen</span>
+            </div>
+            <div class="card-teacher__subject">Vocal</div>
+            <div class="card-teacher__country">Denmark</div>
+          </div>
+        </div>
+        <div
+          class="card-teacher"
+          data-name="John"
+          data-surname="Burke"
+          data-subject="Computer Science"
+          data-country="Belgium"
+          data-city="Brussels"
+          data-age="25"
+          data-sex="Male"
+          data-email="john.burke@domain.com"
+          data-phone="+32456789012"
+          data-notes="Software engineer and educator with a focus on web development."
+          data-image="../images/person4.jpg"
+        >
+          <div class="card-teacher__photo">
+            <div class="card-teacher__photo-image-wrapper">
+              <img
+                class="card-teacher__photo-image"
+                src="./images/person4.jpg"
+                alt="The photo of John Burke"
+              />
+            </div>
+          </div>
+          <div class="card-teacher__info">
+            <div class="card-teacher__name">
+              <span>John</span><br /><span>Burke</span>
+            </div>
+            <div class="card-teacher__subject">Computer Science</div>
+            <div class="card-teacher__country">Belgium</div>
+          </div>
+        </div>
+        <div
+          class="card-teacher"
+          data-name="Ari"
+          data-surname="Tang"
+          data-subject="Biology"
+          data-country="China"
+          data-city="Beijing"
+          data-age="31"
+          data-sex="Female"
+          data-email="ari.tang@domain.com"
+          data-phone="+861012345678"
+          data-notes="Biologist specializing in genetics and molecular biology."
+          data-image="./images/person5.jpg"
+        >
+          <div class="card-teacher__photo card-teacher__photo--star">
+            <div class="card-teacher__photo-image-wrapper">
+              <img
+                class="card-teacher__photo-image"
+                src="./images/person5.jpg"
+                alt="The photo of Ari Tang"
+              />
+            </div>
+          </div>
+          <div class="card-teacher__info">
+            <div class="card-teacher__name">
+              <span>Ari</span><br /><span>Tang</span>
+            </div>
+            <div class="card-teacher__subject">Biology</div>
+            <div class="card-teacher__country">China</div>
+          </div>
+        </div>
+        <div
+          class="card-teacher"
+          data-name="Rachel"
+          data-surname="Andrew"
+          data-subject="Medicine"
+          data-country="UK"
+          data-city="London"
+          data-age="34"
+          data-sex="Female"
+          data-email="rachel.andrew@domain.com"
+          data-phone="+442071234567"
+          data-notes="Doctor and medical researcher with extensive experience."
+          data-image="./images/person6.jpg"
+        >
+          <div class="card-teacher__photo">
+            <div class="card-teacher__photo-image-wrapper">
+              <img
+                class="card-teacher__photo-image"
+                src="./images/person6.jpg"
+                alt="The photo of Rachel Andrew"
+              />
+            </div>
+          </div>
+          <div class="card-teacher__info">
+            <div class="card-teacher__name">
+              <span>Rachel</span><br /><span>Andrew</span>
+            </div>
+            <div class="card-teacher__subject">Medicine</div>
+            <div class="card-teacher__country">UK</div>
+          </div>
+        </div>
+        <div
+          class="card-teacher"
+          data-name="Anna"
+          data-surname="Muzychuk"
+          data-subject="Chess"
+          data-country="Belarus"
+          data-city="Minsk"
+          data-age="34"
+          data-sex="Female"
+          data-email="anna.m@domain.com"
+          data-phone="+375291234567"
+          data-notes="International Master and Woman Grandmaster."
+        >
+          <div class="card-teacher__photo card-teacher__photo--initials">
+            A.M
+          </div>
+          <div class="card-teacher__info">
+            <div class="card-teacher__name">
+              <span>Anna</span><br /><span>Muzychuk</span>
+            </div>
+            <div class="card-teacher__subject">Chess</div>
+            <div class="card-teacher__country">Belarus</div>
+          </div>
+        </div>
+        <div
+          class="card-teacher"
+          data-name="Radoslaw"
+          data-surname="Ljuboevic"
+          data-subject="Physics"
+          data-country="Poland"
+          data-city="Warsaw"
+          data-age="52"
+          data-sex="Male"
+          data-email="radoslaw.l@domain.com"
+          data-phone="+48221234567"
+          data-notes="Professor of Physics at the University of Warsaw."
+        >
+          <div class="card-teacher__photo card-teacher__photo--initials">
+            R.L
+          </div>
+          <div class="card-teacher__info">
+            <div class="card-teacher__name">
+              <span>Radoslaw</span><br /><span>Ljuboevic</span>
+            </div>
+            <div class="card-teacher__subject">Physics</div>
+            <div class="card-teacher__country">Poland</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-   <head itemscope itemtype="http://schema.org/WebSite">
+    <hr />
+    <section class="statistics" id="statistics">
+      <h2 class="statistics__title">Statistics</h2>
+      <table class="statistics__table">
+        <thead>
+          <tr>
+            <th><span>Name</span></th>
+            <th><span>Speciality</span></th>
+            <th><span>Age</span></th>
+            <th><span>Gender</span></th>
+            <th><span>Nationality</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Daisy Alexander</td>
+            <td>Chemistry</td>
+            <td>28</td>
+            <td>Female</td>
+            <td>Vietnam</td>
+          </tr>
+          <tr>
+            <td>Julia Bradley</td>
+            <td>Math</td>
+            <td>26</td>
+            <td>Female</td>
+            <td>USA</td>
+          </tr>
+          <tr>
+            <td>Rita Hart</td>
+            <td>Art</td>
+            <td>41</td>
+            <td>Female</td>
+            <td>Ireland</td>
+          </tr>
+          <tr>
+            <td>Jonathan Jacobs</td>
+            <td>Math</td>
+            <td>32</td>
+            <td>Male</td>
+            <td>England</td>
+          </tr>
+          <tr>
+            <td>Nathaniel White</td>
+            <td>Computer Science</td>
+            <td>37</td>
+            <td>Male</td>
+            <td>Austria</td>
+          </tr>
+          <tr>
+            <td>Frank Medina</td>
+            <td>English</td>
+            <td>43</td>
+            <td>Male</td>
+            <td>Italy</td>
+          </tr>
+          <tr>
+            <td>Ella Curtis</td>
+            <td>Chess</td>
+            <td>34</td>
+            <td>Female</td>
+            <td>USA</td>
+          </tr>
+          <tr>
+            <td>Claire Simmmons</td>
+            <td>Art</td>
+            <td>38</td>
+            <td>Female</td>
+            <td>Netherlands</td>
+          </tr>
+          <tr>
+            <td>Benjamin Knight</td>
+            <td>Biology</td>
+            <td>44</td>
+            <td>Male</td>
+            <td>Scotland</td>
+          </tr>
+          <tr>
+            <td>Norma Rose</td>
+            <td>Statistics</td>
+            <td>36</td>
+            <td>Female</td>
+            <td>France</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="statistics__pagination">
+        <a href="#" class="statistics__page statistics__page--active">1</a>
+        <a href="#" class="statistics__page">2</a>
+        <a href="#" class="statistics__page">3</a>
+        <span class="statistics__page statistics__page--dots">...</span>
+        <a href="#" class="statistics__page">Last</a>
+      </div>
+    </section>
+    <hr />
+    <section class="favorites" id="favorites">
+      <h2 class="favorites__title">Favorites</h2>
+      <div class="favorites__slider">
+        <button
+          class="favorites__nav favorites__nav--prev"
+          aria-label="Previous"
+        >
+          ‹
+        </button>
+        <div class="favorites__track">
+          <div class="favorites__list">
+            <div
+              class="card-teacher"
+              data-name="Ihor"
+              data-surname="Tkachuk"
+              data-subject="Chemistry"
+              data-country="Ukraine"
+              data-city="Kyiv"
+              data-age="35"
+              data-sex="Male"
+              data-email="ihor_tkachuk@domain.com"
+              data-phone="+380964993252"
+              data-notes="Experienced chemistry teacher with a passion for interactive learning."
+              data-image="images/person1.jpg"
+            >
+              <div class="card-teacher__photo">
+                <div class="card-teacher__photo-image-wrapper">
+                  <img
+                    src="images/person1.jpg"
+                    alt="Ihor Tkachuk"
+                    class="card-teacher__photo-image"
+                  />
+                </div>
+              </div>
+              <div class="card-teacher__info">
+                <div class="card-teacher__name">Ihor Tkachuk</div>
+                <div class="card-teacher__subject">Chemistry</div>
+                <div class="card-teacher__country">Ukraine</div>
+              </div>
+            </div>
+            <div
+              class="card-teacher"
+              data-name="Floor"
+              data-surname="Jansen"
+              data-subject="Vocal"
+              data-country="Denmark"
+              data-city="Copenhagen"
+              data-age="26"
+              data-sex="Female"
+              data-email="floor@domain.com"
+              data-phone="+4512345678"
+              data-notes="Lead vocalist of Nightwish, with a powerful and versatile voice."
+              data-image="images/person3.jpg"
+            >
+              <div class="card-teacher__photo card-teacher__photo--star">
+                <div class="card-teacher__photo-image-wrapper">
+                  <img
+                    src="images/person3.jpg"
+                    alt="Floor Jansen"
+                    class="card-teacher__photo-image"
+                  />
+                </div>
+              </div>
+              <div class="card-teacher__info">
+                <div class="card-teacher__name">Floor Jansen</div>
+                <div class="card-teacher__subject">Vocal</div>
+                <div class="card-teacher__country">Denmark</div>
+              </div>
+            </div>
+            <div
+              class="card-teacher"
+              data-name="Ari"
+              data-surname="Tang"
+              data-subject="Biology"
+              data-country="China"
+              data-city="Beijing"
+              data-age="31"
+              data-sex="Female"
+              data-email="ari.tang@domain.com"
+              data-phone="+861012345678"
+              data-notes="Biologist specializing in genetics and molecular biology."
+              data-image="images/person5.jpg"
+            >
+              <div class="card-teacher__photo card-teacher__photo--star">
+                <div class="card-teacher__photo-image-wrapper">
+                  <img
+                    src="images/person5.jpg"
+                    alt="Ari Tang"
+                    class="card-teacher__photo-image"
+                  />
+                </div>
+              </div>
+              <div class="card-teacher__info">
+                <div class="card-teacher__name">Ari Tang</div>
+                <div class="card-teacher__subject">Biology</div>
+                <div class="card-teacher__country">China</div>
+              </div>
+            </div>
+            <!-- Additional favorites without stars -->
+            <div
+              class="card-teacher"
+              data-name="John"
+              data-surname="Burke"
+              data-subject="Computer Science"
+              data-country="Belgium"
+              data-city="Brussels"
+              data-age="25"
+              data-sex="Male"
+              data-email="john.burke@domain.com"
+              data-phone="+32456789012"
+              data-notes="Software engineer and educator with a focus on web development."
+              data-image="images/person4.jpg"
+            >
+              <div class="card-teacher__photo">
+                <div class="card-teacher__photo-image-wrapper">
+                  <img
+                    src="images/person4.jpg"
+                    alt="John Burke"
+                    class="card-teacher__photo-image"
+                  />
+                </div>
+              </div>
+              <div class="card-teacher__info">
+                <div class="card-teacher__name">John Burke</div>
+                <div class="card-teacher__subject">Computer Science</div>
+                <div class="card-teacher__country">Belgium</div>
+              </div>
+            </div>
+            <div
+              class="card-teacher"
+              data-name="Pragg"
+              data-surname="Rameshbabu"
+              data-subject="Chess"
+              data-country="India"
+              data-city="Chennai"
+              data-age="32"
+              data-sex="Male"
+              data-email="pragg@domain.com"
+              data-phone="+919876543210"
+              data-notes="Grandmaster and chess prodigy."
+              data-image="images/person2.jpg"
+            >
+              <div class="card-teacher__photo">
+                <div class="card-teacher__photo-image-wrapper">
+                  <img
+                    src="images/person2.jpg"
+                    alt="Pragg Rameshbabu"
+                    class="card-teacher__photo-image"
+                  />
+                </div>
+              </div>
+              <div class="card-teacher__info">
+                <div class="card-teacher__name">Pragg Rameshbabu</div>
+                <div class="card-teacher__subject">Chess</div>
+                <div class="card-teacher__country">India</div>
+              </div>
+            </div>
+            <div
+              class="card-teacher"
+              data-name="Rachel"
+              data-surname="Andrew"
+              data-subject="Medicine"
+              data-country="UK"
+              data-city="London"
+              data-age="34"
+              data-sex="Female"
+              data-email="rachel.andrew@domain.com"
+              data-phone="+442071234567"
+              data-notes="Doctor and medical researcher with extensive experience."
+              data-image="images/person6.jpg"
+            >
+              <div class="card-teacher__photo">
+                <div class="card-teacher__photo-image-wrapper">
+                  <img
+                    src="images/person6.jpg"
+                    alt="Rachel Andrew"
+                    class="card-teacher__photo-image"
+                  />
+                </div>
+              </div>
+              <div class="card-teacher__info">
+                <div class="card-teacher__name">Rachel Andrew</div>
+                <div class="card-teacher__subject">Medicine</div>
+                <div class="card-teacher__country">UK</div>
+              </div>
+            </div>
+            <div
+              class="card-teacher"
+              data-name="Anna"
+              data-surname="Muzychuk"
+              data-subject="Chess"
+              data-country="Belarus"
+              data-city="Minsk"
+              data-age="34"
+              data-sex="Female"
+              data-email="anna.m@domain.com"
+              data-phone="+375291234567"
+              data-notes="International Master and Woman Grandmaster."
+            >
+              <div class="card-teacher__photo card-teacher__photo--initials">
+                A.M
+              </div>
+              <div class="card-teacher__info">
+                <div class="card-teacher__name">Anna Muzychuk</div>
+                <div class="card-teacher__subject">Chess</div>
+                <div class="card-teacher__country">Belarus</div>
+              </div>
+            </div>
+            <div
+              class="card-teacher"
+              data-name="Radoslaw"
+              data-surname="Ljuboevic"
+              data-subject="Physics"
+              data-country="Poland"
+              data-city="Warsaw"
+              data-age="52"
+              data-sex="Male"
+              data-email="radoslaw.l@domain.com"
+              data-phone="+48221234567"
+              data-notes="Professor of Physics at the University of Warsaw."
+            >
+              <div class="card-teacher__photo card-teacher__photo--initials">
+                R.L
+              </div>
+              <div class="card-teacher__info">
+                <div class="card-teacher__name">Radoslaw Ljuboevic</div>
+                <div class="card-teacher__subject">Physics</div>
+                <div class="card-teacher__country">Poland</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="favorites__nav favorites__nav--next" aria-label="Next">
+          ›
+        </button>
+      </div>
+    </section>
+    <dialog class="add-teacher-dialog" id="add-teacher-dialog">
+      <form method="dialog" class="add-teacher-form">
+        <div class="add-teacher-form__header">
+          <h2>Add Teacher</h2>
+          <button
+            type="button"
+            class="add-teacher-form__close-btn"
+            id="close-dialog-btn"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="add-teacher-form__body">
+          <div class="add-teacher-form__row">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter name" />
+          </div>
+          <div class="add-teacher-form__row">
+            <label for="speciality">Speciality</label>
+            <select id="speciality" name="speciality">
+              <option>Mathematics</option>
+              <option>Chemistry</option>
+              <option>Vocal</option>
+              <option>Computer Science</option>
+              <option>Biology</option>
+              <option>Chess</option>
+              <option>Physics</option>
+              <option>Art</option>
+              <option>English</option>
+              <option>Statistics</option>
+            </select>
+          </div>
+          <div class="add-teacher-form__row add-teacher-form__row--two-cols">
+            <div>
+              <label for="country">Country</label>
+              <select id="country" name="country">
+                <option>Ukraine</option>
+                <option>India</option>
+                <option>Denmark</option>
+                <option>Belgium</option>
+                <option>China</option>
+                <option>UK</option>
+                <option>Belarus</option>
+                <option>Poland</option>
+                <option>Vietnam</option>
+                <option>USA</option>
+                <option>Ireland</option>
+                <option>England</option>
+                <option>Austria</option>
+                <option>Italy</option>
+                <option>Netherlands</option>
+                <option>Scotland</option>
+                <option>France</option>
+              </select>
+            </div>
+            <div>
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" />
+            </div>
+          </div>
+          <div class="add-teacher-form__row add-teacher-form__row--two-cols">
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" />
+            </div>
+          </div>
+          <div class="add-teacher-form__row add-teacher-form__row--two-cols">
+            <div>
+              <label for="dob">Date of birth</label>
+              <input
+                type="text"
+                id="dob"
+                name="dob"
+                placeholder="dd/mm/yyyy"
+                onfocus="(this.type='date')"
+                onblur="(this.type='text')"
+              />
+            </div>
+          </div>
+          <div class="add-teacher-form__row add-teacher-form__row--sex">
+            <label>Sex</label>
+            <div class="add-teacher-form__radio-group">
+              <div class="add-teacher-form__radio-item">
+                <label for="male">Male</label>
+                <input type="radio" id="male" name="sex" value="male" />
+              </div>
+              <div class="add-teacher-form__radio-item">
+                <label for="female">Female</label>
+                <input type="radio" id="female" name="sex" value="female" />
+              </div>
+            </div>
+          </div>
+          <div class="add-teacher-form__row add-teacher-form__row--inline">
+            <label for="bgColor">Background color</label>
+            <input type="color" id="bgColor" name="bgColor" />
+          </div>
+          <div class="add-teacher-form__row">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes"></textarea>
+          </div>
+        </div>
+        <div class="add-teacher-form__footer">
+          <button type="submit" class="button">Add</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="teacher-info-dialog" id="teacher-info-dialog">
+      <form method="dialog" class="teacher-info-form">
+        <div class="teacher-info-form__header">
+          <h2>Teacher Info</h2>
+          <button
+            type="button"
+            class="teacher-info-form__close-btn"
+            id="close-info-dialog-btn"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="teacher-info-form__body">
+          <div class="teacher-info-form__main">
+            <div class="teacher-info-form__photo">
+              <img src="./images/person1.jpg" alt="The photo of Ihor Tkachuk" />
+            </div>
+            <div class="teacher-info-form__details">
+              <div class="teacher-info-form__name">
+                <span>Ihor Tkachuk</span>
+                <div class="teacher-info-form__star"></div>
+              </div>
+              <div class="teacher-info-form__subject">Chemistry</div>
+              <div class="teacher-info-form__location">Kyiv, Ukraine</div>
+              <div class="teacher-info-form__age-sex">35, Male</div>
+              <div class="teacher-info-form__email">
+                <a href="mailto:ihor_tkachuk@domain.com"
+                  >ihor_tkachuk@domain.com</a
+                >
+              </div>
+              <div class="teacher-info-form__phone">
+                <a href="tel:+380964993252">+380964993252</a>
+              </div>
+            </div>
+          </div>
+          <div class="teacher-info-form__notes">
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab autem
+              consectetur culpa cumque, distinctio dolore dolorem doloremque ea
+              explicabo facilis nam nesciunt nisi pariatur perspiciatis porro
+              quis similique temporibus veniam veritatis? A ab ad, aliquam amet
+              consequatur cupiditate debitis deserunt doloribus dolorum earum
+              eos minus nostrum odit omnis perferendis...
+            </p>
+            <a href="#" class="teacher-info-form__toggle-map">toggle map</a>
+          </div>
+        </div>
+      </form>
+    </dialog>
 
-      <meta charset="utf-8">
-      <meta http-equiv="x-ua-compatible" content="ie=edge">
-      <meta name="msapplication-tap-highlight" content="no">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
+    <footer class="footer" id="about">
+      <hr />
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. A atque
+        facere, hic impedit itaque molestiae sit tempore? Ea in mollitia natus
+        rerum voluptates. Ea ex excepturi facere tempora. Aliquid asperiores hic
+        impedit iusto natus quaerat ratione sit? Culpa iusto optio voluptas
+        voluptate. Enim eveniet fugit iure maiores molestiae, praesentium quia.
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquam
+        eligendi illum in inventore ipsum odio officiis omnis quisquam sed
+        tempora?
+      </p>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. A atque esse
+        expedita id iusto mollitia, odit sint ullam veritatis vero?
+      </p>
+      <div class="footer__nav-row">
+        <nav class="nav">
+          <a href="#teachers" class="nav__item">Teachers</a>
+          <a href="#statistics" class="nav__item">Statistics</a>
+          <a href="#favorites" class="nav__item">Favorites</a>
+          <a href="#about" class="nav__item">About</a>
+        </nav>
+        <button class="button button--lg" id="add-teacher-btn-modal">
+          Add teacher
+        </button>
+      </div>
+    </footer>
 
-      <title>Project</title>
+    <script>
+      const addTeacherBtns = document.querySelectorAll(
+        "#add-teacher-btn-modal"
+      );
+      const addTeacherDialog = document.getElementById("add-teacher-dialog");
+      const closeAddTeacherDialogBtn =
+        document.getElementById("close-dialog-btn");
 
-      <link rel="stylesheet" href="./css/app.css">
+      function openAddTeacherDialog() {
+        addTeacherDialog.showModal();
+      }
 
-   </head>
+      function closeAddTeacherDialog() {
+        addTeacherDialog.close();
+      }
 
-   <body itemscope itemtype="http://schema.org/WebPage">
-      <script type="text/javascript" src="./js/app.js"></script>
-      
+      function onAddTeacherDialogBackdropClick(event) {
+        if (event.target === addTeacherDialog) addTeacherDialog.close();
+      }
+
+      for (const btn of addTeacherBtns) {
+        btn.addEventListener("click", openAddTeacherDialog);
+      }
+      closeAddTeacherDialogBtn.addEventListener("click", closeAddTeacherDialog);
+      addTeacherDialog.addEventListener(
+        "click",
+        onAddTeacherDialogBackdropClick
+      );
+
+      const teacherInfoDialog = document.getElementById("teacher-info-dialog");
+      const closeInfoDialogBtn = document.getElementById(
+        "close-info-dialog-btn"
+      );
+
+      function hasFavoriteStar(card) {
+        const photo = card.querySelector(".card-teacher__photo");
+        return photo
+          ? photo.classList.contains("card-teacher__photo--star")
+          : false;
+      }
+
+      function extractTeacherDataFromCard(card) {
+        return {
+          name: card.dataset.name,
+          surname: card.dataset.surname,
+          subject: card.dataset.subject,
+          country: card.dataset.country,
+          city: card.dataset.city,
+          age: card.dataset.age,
+          sex: card.dataset.sex,
+          email: card.dataset.email,
+          phone: card.dataset.phone,
+          notes: card.dataset.notes,
+          image: card.dataset.image,
+          isFavorite: hasFavoriteStar(card),
+        };
+      }
+
+      function setTeacherInfoDialogContent(data) {
+        const dialog = teacherInfoDialog;
+        const photoImg = dialog.querySelector(".teacher-info-form__photo img");
+        const existingInitials = dialog.querySelector(
+          ".teacher-info-form__photo-initials"
+        );
+        if (data.image) {
+          photoImg.src = data.image;
+          photoImg.style.display = "block";
+          photoImg.alt = `The photo of ${data.name} ${data.surname}`;
+          if (existingInitials) existingInitials.remove();
+        } else {
+          photoImg.style.display = "none";
+          if (existingInitials) existingInitials.remove();
+          const initialsDiv = document.createElement("div");
+          initialsDiv.className = "teacher-info-form__photo-initials";
+          initialsDiv.textContent = `${data.name[0]}${data.surname[0]}`;
+          photoImg.parentElement.appendChild(initialsDiv);
+        }
+        const nameElement = dialog.querySelector(
+          ".teacher-info-form__name span"
+        );
+        nameElement.textContent = `${data.name} ${data.surname}`;
+        const star = dialog.querySelector(".teacher-info-form__star");
+        if (star) {
+          if (data.isFavorite)
+            star.classList.add("teacher-info-form__star--filled");
+          else star.classList.remove("teacher-info-form__star--filled");
+        }
+        dialog.querySelector(".teacher-info-form__subject").textContent =
+          data.subject;
+        dialog.querySelector(
+          ".teacher-info-form__location"
+        ).textContent = `${data.city}, ${data.country}`;
+        dialog.querySelector(
+          ".teacher-info-form__age-sex"
+        ).textContent = `${data.age}, ${data.sex}`;
+        const emailLink = dialog.querySelector(".teacher-info-form__email a");
+        if (emailLink) {
+          emailLink.href = `mailto:${data.email}`;
+          emailLink.textContent = data.email;
+        }
+        const phoneLink = dialog.querySelector(".teacher-info-form__phone a");
+        if (phoneLink) {
+          phoneLink.href = `tel:${data.phone}`;
+          phoneLink.textContent = data.phone;
+        }
+        const notesEl = dialog.querySelector(".teacher-info-form__notes p");
+        if (notesEl) notesEl.textContent = data.notes;
+      }
+
+      function openTeacherInfoDialogFromEvent(event) {
+        const card = event.currentTarget;
+        const data = extractTeacherDataFromCard(card);
+        setTeacherInfoDialogContent(data);
+        teacherInfoDialog.showModal();
+      }
+
+      function attachTeacherCardClickHandlers(root) {
+        const cards = root.querySelectorAll(".card-teacher");
+        for (const card of cards) {
+          card.addEventListener("click", openTeacherInfoDialogFromEvent);
+        }
+      }
+
+      attachTeacherCardClickHandlers(document);
+      function closeTeacherInfoDialog() {
+        teacherInfoDialog.close();
+      }
+      function onTeacherInfoDialogBackdropClick(event) {
+        if (event.target === teacherInfoDialog) teacherInfoDialog.close();
+      }
+      closeInfoDialogBtn.addEventListener("click", closeTeacherInfoDialog);
+      teacherInfoDialog.addEventListener(
+        "click",
+        onTeacherInfoDialogBackdropClick
+      );
+
+      const favoritesSlider = document.querySelector(".favorites__slider");
+      if (favoritesSlider) {
+        const list = favoritesSlider.querySelector(".favorites__list");
+        const prev = favoritesSlider.querySelector(".favorites__nav--prev");
+        const next = favoritesSlider.querySelector(".favorites__nav--next");
+        const originalCards = Array.from(
+          list.querySelectorAll(".card-teacher")
+        );
+        let currentIndex = 0;
+        const gap = 24;
+
+        function setupInfiniteScroll() {
+          for (const card of originalCards) {
+            const clone = card.cloneNode(true);
+            list.appendChild(clone);
+          }
+          attachTeacherCardClickHandlers(list);
+        }
+
+        function getCardWidth() {
+          const first = originalCards[0];
+          return first ? first.getBoundingClientRect().width : 0;
+        }
+
+        function slideTo(index) {
+          currentIndex = index;
+          const delta = index * (getCardWidth() + gap);
+          list.style.transform = `translateX(${-delta}px)`;
+        }
+
+        function restoreTransition() {
+          list.style.transition = "transform 0.3s ease";
+        }
+
+        function restoreTransitionAfter(fn) {
+          function afterTransition() {
+            fn();
+            setTimeout(restoreTransition, 50);
+          }
+          setTimeout(afterTransition, 300);
+        }
+
+        function resetToStart() {
+          currentIndex = 0;
+          list.style.transition = "none";
+          slideTo(currentIndex);
+        }
+
+        function resetToEnd() {
+          currentIndex = originalCards.length - 1;
+          list.style.transition = "none";
+          slideTo(currentIndex);
+        }
+
+        function nextSlide() {
+          slideTo(currentIndex + 1);
+          if (currentIndex >= originalCards.length) {
+            restoreTransitionAfter(resetToStart);
+          }
+        }
+
+        function prevSlide() {
+          slideTo(currentIndex - 1);
+          if (currentIndex < 0) {
+            restoreTransitionAfter(resetToEnd);
+          }
+        }
+
+        function onResize() {
+          slideTo(currentIndex);
+        }
+
+        setupInfiniteScroll();
+        slideTo(0);
+        prev.addEventListener("click", prevSlide);
+        next.addEventListener("click", nextSlide);
+        window.addEventListener("resize", onResize);
+      }
+    </script>
   </body>
 </html>
