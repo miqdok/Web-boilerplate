@@ -1,15 +1,15 @@
 export function updateSliderArrows() {
-  const slider = document.querySelector(".favorites__slider");
+  const slider = document.querySelector('.favorites__slider');
   if (!slider) return;
 
-  const prev = slider.querySelector(".favorites__nav--prev");
-  const next = slider.querySelector(".favorites__nav--next");
-  const list = slider.querySelector(".favorites__list");
-  const cards = list.querySelectorAll(".card-teacher");
+  const prev = slider.querySelector('.favorites__nav--prev');
+  const next = slider.querySelector('.favorites__nav--next');
+  const list = slider.querySelector('.favorites__list');
+  const cards = list.querySelectorAll('.card-teacher');
 
   if (cards.length === 0) {
-    if (prev) prev.style.display = "none";
-    if (next) next.style.display = "none";
+    if (prev) prev.style.display = 'none';
+    if (next) next.style.display = 'none';
     return;
   }
 
@@ -26,20 +26,22 @@ export function updateSliderArrows() {
   const visibleCards = getVisibleCount();
   const shouldShow = cards.length > visibleCards;
 
-  if (prev) prev.style.display = shouldShow ? "block" : "none";
-  if (next) next.style.display = shouldShow ? "block" : "none";
+  if (prev) prev.style.display = shouldShow ? 'block' : 'none';
+  if (next) next.style.display = shouldShow ? 'block' : 'none';
 }
 
 export function setupSlider() {
-  const slider = document.querySelector(".favorites__slider");
+  const slider = document.querySelector('.favorites__slider');
   if (!slider) return;
 
-  const list = slider.querySelector(".favorites__list");
-  const prev = slider.querySelector(".favorites__nav--prev");
-  const next = slider.querySelector(".favorites__nav--next");
-  const cards = list.querySelectorAll(".card-teacher");
+  const list = slider.querySelector('.favorites__list');
+  const prev = slider.querySelector('.favorites__nav--prev');
+  const next = slider.querySelector('.favorites__nav--next');
+  const cards = list.querySelectorAll('.card-teacher');
 
   if (cards.length === 0) return;
+
+  const getCardWidth = () => cards[0]?.getBoundingClientRect().width || 0;
 
   const getVisibleCount = () => {
     const containerWidth = slider.clientWidth;
@@ -53,14 +55,12 @@ export function setupSlider() {
 
   const updateArrows = () => {
     const shouldShow = needsSliding();
-    if (prev) prev.style.display = shouldShow ? "block" : "none";
-    if (next) next.style.display = shouldShow ? "block" : "none";
+    if (prev) prev.style.display = shouldShow ? 'block' : 'none';
+    if (next) next.style.display = shouldShow ? 'block' : 'none';
   };
 
   let currentIndex = 0;
   const gap = 24;
-
-  const getCardWidth = () => cards[0]?.getBoundingClientRect().width || 0;
 
   const slideTo = (index) => {
     currentIndex = index;
@@ -68,8 +68,9 @@ export function setupSlider() {
     list.style.transform = `translateX(${-delta}px)`;
   };
 
-  const restoreTransition = () =>
-    (list.style.transition = "transform 0.3s ease");
+  const restoreTransition = () => {
+    list.style.transition = 'transform 0.3s ease';
+  };
 
   const restoreTransitionAfter = (fn) => {
     setTimeout(() => {
@@ -80,7 +81,7 @@ export function setupSlider() {
 
   const resetToStart = () => {
     currentIndex = 0;
-    list.style.transition = "none";
+    list.style.transition = 'none';
     slideTo(currentIndex);
   };
 
@@ -95,7 +96,7 @@ export function setupSlider() {
     slideTo(currentIndex - 1);
     if (currentIndex < 0) {
       currentIndex = cards.length - 1;
-      list.style.transition = "none";
+      list.style.transition = 'none';
       slideTo(currentIndex);
       setTimeout(restoreTransition, 50);
     }
@@ -109,7 +110,7 @@ export function setupSlider() {
   updateArrows();
   slideTo(0);
 
-  prev.addEventListener("click", prevSlide);
-  next.addEventListener("click", nextSlide);
-  window.addEventListener("resize", onResize);
+  prev.addEventListener('click', prevSlide);
+  next.addEventListener('click', nextSlide);
+  window.addEventListener('resize', onResize);
 }

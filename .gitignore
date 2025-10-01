@@ -137,3 +137,5 @@ css
 
 # VSCode settings
 .vscode
+
+db.json
