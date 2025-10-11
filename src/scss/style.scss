@@ -494,6 +494,161 @@ hr {
       font-weight: bold;
     }
   }
+
+  &__tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid $grey-text-color;
+  }
+
+  &__tab {
+    background: none;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: $grey-text-color;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+    margin-bottom: -2px;
+
+    &:hover {
+      color: $text-color;
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    &--active {
+      color: $primary-color;
+      border-bottom-color: $primary-color;
+      background-color: rgba($primary-color, 0.1);
+    }
+  }
+
+  &__content {
+    min-height: 400px;
+  }
+
+  &__pane {
+    display: none;
+
+    &--active {
+      display: block;
+    }
+  }
+
+  &__tab-button {
+    background: white;
+    border: 2px solid $grey-text-color;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-color;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: $primary-color;
+      color: $primary-color;
+    }
+
+    &--active {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      color: white;
+    }
+  }
+
+  &__chart-tabs, &__report-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  &__chart-tab, &__report-tab {
+    @extend .statistics__tab-button;
+
+    &--active {
+      @extend .statistics__tab-button--active;
+    }
+  }
+
+  &__charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  &__chart-container {
+    position: relative;
+    height: 400px;
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    canvas {
+      max-width: 100%;
+      height: 100% !important;
+    }
+  }
+
+  &__chart-legend {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    h3 {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: $text-color;
+    }
+
+    #chart-details {
+      font-size: 14px;
+      color: $text-color;
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+
+        .legend-color {
+          width: 16px;
+          height: 16px;
+          border-radius: 3px;
+          margin-right: 8px;
+          border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .legend-label {
+          flex: 1;
+        }
+
+        .legend-value {
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  &__reports {
+    min-height: 500px;
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    #webdatarocks-container {
+      width: 100%;
+      height: 500px;
+    }
+  }
 }
 
 .footer {
@@ -780,6 +935,26 @@ hr {
     margin-bottom: 4px;
   }
 
+  &__birthday-countdown {
+    font-size: 16px;
+    color: $grey-text-color;
+    margin-bottom: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .birthday-label {
+      font-size: 14px;
+      color: $text-color;
+      font-weight: normal;
+    }
+
+    .birthday-days {
+      font-size: 16px;
+      font-weight: bold;
+    }
+  }
+
   &__email a,
   &__phone a {
     font-size: 18px;
@@ -889,6 +1064,19 @@ hr {
   .statistics__table {
     font-size: 15px;
     min-width: 600px;
+  }
+  .statistics__charts {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .statistics__chart-container {
+    height: 300px;
+  }
+  .statistics__chart-legend {
+    padding: 16px;
+  }
+  .statistics__reports #webdatarocks-container {
+    height: 400px;
   }
   .add-teacher-dialog {
     width: 90vw;

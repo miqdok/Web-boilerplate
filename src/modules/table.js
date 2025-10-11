@@ -1,4 +1,4 @@
-import { sortUsers } from '../utils/sortUsers.js';
+import sortUsers from '../utils/sortUsers.js';
 
 let tableData = [];
 let sortColumn = '';
@@ -125,6 +125,8 @@ export function updateTable(teachers) {
 export function setupTableSorting() {
   const headers = document.querySelectorAll('.statistics__table th');
   const columns = ['full_name', 'course', 'age', 'gender', 'country'];
+
+  if (headers.length === 0) return;
 
   headers.forEach((header, index) => {
     // eslint-disable-next-line no-param-reassign

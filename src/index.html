@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Teachinder</title>
-    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="container">
     <header class="header">
@@ -24,9 +23,7 @@
           <a href="#favorites" class="nav__item">Favorites</a>
           <a href="#about" class="nav__item">About</a>
         </nav>
-        <button class="button button--lg" id="add-teacher-btn-modal">
-          Add teacher
-        </button>
+        <button class="button button--lg" id="add-teacher-btn-modal">Add teacher</button>
       </div>
     </header>
     <hr />
@@ -59,13 +56,9 @@
           </select>
         </label>
         <span class="teachers__separator"></span>
-        <label class="teachers__checkbox">
-          <input type="checkbox" /> Only with photo
-        </label>
+        <label class="teachers__checkbox"> <input type="checkbox" /> Only with photo </label>
         <span class="teachers__separator"></span>
-        <label class="teachers__checkbox">
-          <input type="checkbox" /> Only favorites
-        </label>
+        <label class="teachers__checkbox"> <input type="checkbox" /> Only favorites </label>
       </div>
       <div class="teachers__list" id="teachers-list"></div>
     </section>
@@ -73,65 +66,104 @@
     <hr />
     <section class="statistics" id="statistics">
       <h2 class="statistics__title">Statistics</h2>
-      <table class="statistics__table">
-        <thead>
-          <tr>
-            <th><span>Name</span></th>
-            <th><span>Speciality</span></th>
-            <th><span>Age</span></th>
-            <th><span>Gender</span></th>
-            <th><span>Nationality</span></th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      <div class="statistics__pagination">
-        <a href="#" class="statistics__page statistics__page--active">1</a>
-        <a href="#" class="statistics__page">2</a>
-        <a href="#" class="statistics__page">3</a>
-        <span class="statistics__page statistics__page--dots">...</span>
-        <a href="#" class="statistics__page">Last</a>
+
+      <!-- Tab Navigation -->
+      <div class="statistics__tabs">
+        <button class="statistics__tab statistics__tab--active" data-tab="charts">Charts</button>
+        <button class="statistics__tab" data-tab="table">Data Table</button>
+        <button class="statistics__tab" data-tab="reports">Reports</button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="statistics__content">
+        <!-- Charts Tab -->
+        <div class="statistics__pane statistics__pane--active" id="charts-pane">
+          <!-- Chart Sub-tabs -->
+          <div class="statistics__chart-tabs">
+            <button class="statistics__chart-tab statistics__chart-tab--active" data-chart="course">
+              By Course
+            </button>
+            <button class="statistics__chart-tab" data-chart="country">By Country</button>
+            <button class="statistics__chart-tab" data-chart="gender">By Gender</button>
+          </div>
+
+          <div class="statistics__charts">
+            <div class="statistics__chart-container">
+              <canvas id="distribution-chart"></canvas>
+            </div>
+            <div class="statistics__chart-legend">
+              <h3>Distribution Details</h3>
+              <div id="chart-details"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Table Tab -->
+        <div class="statistics__pane" id="table-pane">
+          <table class="statistics__table">
+            <thead>
+              <tr>
+                <th><span>Name</span></th>
+                <th><span>Speciality</span></th>
+                <th><span>Age</span></th>
+                <th><span>Gender</span></th>
+                <th><span>Nationality</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="statistics__pagination">
+            <a href="#" class="statistics__page statistics__page--active">1</a>
+            <a href="#" class="statistics__page">2</a>
+            <a href="#" class="statistics__page">3</a>
+            <span class="statistics__page statistics__page--dots">...</span>
+            <a href="#" class="statistics__page">Last</a>
+          </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div class="statistics__pane" id="reports-pane">
+          <!-- Report Sub-tabs -->
+          <div class="statistics__report-tabs">
+            <button
+              class="statistics__report-tab statistics__report-tab--active"
+              data-report="country"
+            >
+              By Country
+            </button>
+            <button class="statistics__report-tab" data-report="course">By Speciality</button>
+            <button class="statistics__report-tab" data-report="gender">By Gender</button>
+            <button class="statistics__report-tab" data-report="flat">All Teachers</button>
+          </div>
+          <div class="statistics__reports">
+            <div id="webdatarocks-container"></div>
+          </div>
+        </div>
       </div>
     </section>
     <hr />
     <section class="favorites" id="favorites">
       <h2 class="favorites__title">Favorites</h2>
       <div class="favorites__slider">
-        <button
-          class="favorites__nav favorites__nav--prev"
-          aria-label="Previous"
-        >
-          ‹
-        </button>
+        <button class="favorites__nav favorites__nav--prev" aria-label="Previous">‹</button>
         <div class="favorites__track">
           <div class="favorites__list" id="favorites-list"></div>
         </div>
-        <button class="favorites__nav favorites__nav--next" aria-label="Next">
-          ›
-        </button>
+        <button class="favorites__nav favorites__nav--next" aria-label="Next">›</button>
       </div>
     </section>
     <dialog class="add-teacher-dialog" id="add-teacher-dialog">
       <form method="dialog" class="add-teacher-form">
         <div class="add-teacher-form__header">
           <h2>Add Teacher</h2>
-          <button
-            type="button"
-            class="add-teacher-form__close-btn"
-            id="close-dialog-btn"
-          >
+          <button type="button" class="add-teacher-form__close-btn" id="close-dialog-btn">
             &times;
           </button>
         </div>
         <div class="add-teacher-form__body">
           <div class="add-teacher-form__row">
             <label for="name">Full Name</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Enter full name"
-            />
+            <input type="text" id="name" name="name" placeholder="Enter full name" />
           </div>
           <div class="add-teacher-form__row">
             <label for="speciality">Speciality</label>
@@ -178,12 +210,7 @@
           </div>
           <div class="add-teacher-form__row">
             <label for="state">State</label>
-            <input
-              type="text"
-              id="state"
-              name="state"
-              placeholder="Enter state"
-            />
+            <input type="text" id="state" name="state" placeholder="Enter state" />
           </div>
           <div class="add-teacher-form__row add-teacher-form__row--two-cols">
             <div>
@@ -201,7 +228,7 @@
               type="text"
               id="dob"
               name="dob"
-              placeholder="dd/mm/yyyy"
+              placeholder="mm/dd/yyyy"
               onfocus="(this.type='date')"
               onblur="(this.type='text')"
               required
@@ -226,12 +253,7 @@
           </div>
           <div class="add-teacher-form__row">
             <label for="notes">Notes</label>
-            <textarea
-              id="notes"
-              name="notes"
-              placeholder="Enter notes"
-              required
-            ></textarea>
+            <textarea id="notes" name="notes" placeholder="Enter notes" required></textarea>
           </div>
         </div>
         <div class="add-teacher-form__footer">
@@ -243,21 +265,14 @@
       <form method="dialog" class="teacher-info-form">
         <div class="teacher-info-form__header">
           <h2>Teacher Info</h2>
-          <button
-            type="button"
-            class="teacher-info-form__close-btn"
-            id="close-info-dialog-btn"
-          >
+          <button type="button" class="teacher-info-form__close-btn" id="close-info-dialog-btn">
             &times;
           </button>
         </div>
         <div class="teacher-info-form__body">
           <div class="teacher-info-form__main">
             <div class="teacher-info-form__photo">
-              <img
-                src="/src/images/person1.jpg"
-                alt="The photo of Ihor Tkachuk"
-              />
+              <img src="/src/images/person1.jpg" alt="The photo of Ihor Tkachuk" />
             </div>
             <div class="teacher-info-form__details">
               <div class="teacher-info-form__name">
@@ -267,10 +282,12 @@
               <div class="teacher-info-form__subject">Chemistry</div>
               <div class="teacher-info-form__location">Kyiv, Ukraine</div>
               <div class="teacher-info-form__age-sex">35, Male</div>
+              <div class="teacher-info-form__birthday-countdown">
+                <span class="birthday-label">Days until next Birthday:</span>
+                <span class="birthday-days">--</span>
+              </div>
               <div class="teacher-info-form__email">
-                <a href="mailto:ihor_tkachuk@domain.com"
-                  >ihor_tkachuk@domain.com</a
-                >
+                <a href="mailto:ihor_tkachuk@domain.com">ihor_tkachuk@domain.com</a>
               </div>
               <div class="teacher-info-form__phone">
                 <a href="tel:+380964993252">+380964993252</a>
@@ -279,12 +296,11 @@
           </div>
           <div class="teacher-info-form__notes">
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab autem
-              consectetur culpa cumque, distinctio dolore dolorem doloremque ea
-              explicabo facilis nam nesciunt nisi pariatur perspiciatis porro
-              quis similique temporibus veniam veritatis? A ab ad, aliquam amet
-              consequatur cupiditate debitis deserunt doloribus dolorum earum
-              eos minus nostrum odit omnis perferendis...
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab autem consectetur culpa
+              cumque, distinctio dolore dolorem doloremque ea explicabo facilis nam nesciunt nisi
+              pariatur perspiciatis porro quis similique temporibus veniam veritatis? A ab ad,
+              aliquam amet consequatur cupiditate debitis deserunt doloribus dolorum earum eos minus
+              nostrum odit omnis perferendis...
             </p>
             <a href="#" class="teacher-info-form__toggle-map">toggle map</a>
           </div>
@@ -295,20 +311,18 @@
     <footer class="footer" id="about">
       <hr />
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. A atque
-        facere, hic impedit itaque molestiae sit tempore? Ea in mollitia natus
-        rerum voluptates. Ea ex excepturi facere tempora. Aliquid asperiores hic
-        impedit iusto natus quaerat ratione sit? Culpa iusto optio voluptas
-        voluptate. Enim eveniet fugit iure maiores molestiae, praesentium quia.
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. A atque facere, hic impedit itaque
+        molestiae sit tempore? Ea in mollitia natus rerum voluptates. Ea ex excepturi facere
+        tempora. Aliquid asperiores hic impedit iusto natus quaerat ratione sit? Culpa iusto optio
+        voluptas voluptate. Enim eveniet fugit iure maiores molestiae, praesentium quia.
       </p>
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquam
-        eligendi illum in inventore ipsum odio officiis omnis quisquam sed
-        tempora?
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquam eligendi illum in
+        inventore ipsum odio officiis omnis quisquam sed tempora?
       </p>
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. A atque esse
-        expedita id iusto mollitia, odit sint ullam veritatis vero?
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. A atque esse expedita id iusto
+        mollitia, odit sint ullam veritatis vero?
       </p>
       <div class="footer__nav-row">
         <nav class="nav">
@@ -317,16 +331,8 @@
           <a href="#favorites" class="nav__item">Favorites</a>
           <a href="#about" class="nav__item">About</a>
         </nav>
-        <button class="button button--lg" id="add-teacher-btn-modal">
-          Add teacher
-        </button>
+        <button class="button button--lg" id="add-teacher-btn-modal">Add teacher</button>
       </div>
     </footer>
-
-    <script type="module">
-      import init from "./main.js";
-
-      document.addEventListener("DOMContentLoaded", init);
-    </script>
   </body>
 </html>

@@ -1,5 +1,5 @@
-import { formatUsers } from '../utils/formatUsers.js';
-import { validateUsers } from '../utils/validateUsers.js';
+import formatUsers from '../utils/formatUsers.js';
+import validateUsers from '../utils/validateUsers.js';
 
 export function initializeTeachers(randomUserMock, additionalUsers) {
   return formatUsers(randomUserMock, additionalUsers).map((teacher) => ({

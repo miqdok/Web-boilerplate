@@ -1,4 +1,4 @@
-import { filterUsers } from '../utils/filterUsers.js';
+import filterUsers from '../utils/filterUsers.js';
 
 let filterElements = {};
 let searchInputElement = null;
@@ -47,13 +47,17 @@ export function applyFilters(teachers, favorites) {
   if (!Object.keys(filterElements).length) return teachers;
 
   const criteria = {};
-  if (filterElements.region?.value) criteria.country = filterElements.region.value;
-  if (filterElements.sex?.value) criteria.gender = filterElements.sex.value;
+  if (filterElements.region && filterElements.region.value) {
+    criteria.country = filterElements.region.value;
+  }
+  if (filterElements.sex && filterElements.sex.value) {
+    criteria.gender = filterElements.sex.value;
+  }
 
   const filtered = filterUsers(teachers, criteria);
 
   return filtered.filter((teacher) => {
-    if (filterElements.age?.value) {
+    if (filterElements.age && filterElements.age.value) {
       const age = parseInt(teacher.age, 10);
       switch (filterElements.age.value) {
         case '18-31':
@@ -70,10 +74,18 @@ export function applyFilters(teachers, favorites) {
       }
     }
 
-    if (filterElements.onlyPhoto?.checked && !teacher.picture_large) return false;
-    if (filterElements.onlyFavorites?.checked && !favorites.has(teacher.id)) return false;
+    if (
+      filterElements.onlyPhoto
+      && filterElements.onlyPhoto.checked
+      && !teacher.picture_large
+    ) return false;
+    if (
+      filterElements.onlyFavorites
+      && filterElements.onlyFavorites.checked
+      && !favorites.has(teacher.id)
+    ) return false;
 
-    if (searchInputElement?.value) {
+    if (searchInputElement && searchInputElement.value) {
       const searchTerm = searchInputElement.value.toLowerCase().trim();
       if (searchTerm) {
         const nameMatch = (teacher.full_name || teacher.name || '')
@@ -82,7 +94,7 @@ export function applyFilters(teachers, favorites) {
         const commentMatch = (teacher.note || teacher.notes || '')
           .toLowerCase()
           .includes(searchTerm);
-        const ageMatch = teacher.age?.toString().includes(searchTerm);
+        const ageMatch = teacher.age && teacher.age.toString().includes(searchTerm);
 
         if (!nameMatch && !commentMatch && !ageMatch) {
           return false;
