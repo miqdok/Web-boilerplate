@@ -1,13 +1,16 @@
-export function filterUsers(users = [], criteria = {}) {
-  const entries = Object.entries(criteria).filter(
-    ([, value]) => value !== null && value !== undefined && value !== ""
+import _ from "lodash";
+
+export default function filterUsers(users = [], criteria = {}) {
+  const entries = _.pickBy(
+    criteria,
+    (value) => value !== null && value !== undefined && value !== "",
   );
 
-  if (entries.length === 0) {
+  if (_.isEmpty(entries)) {
     return users.slice();
   }
 
-  return users.filter((user) =>
-    entries.every(([key, expected]) => user?.[key] === expected)
+  return _.filter(users, (user) =>
+    _.every(entries, (expected, key) => user && user[key] === expected),
   );
 }

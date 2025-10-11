@@ -1,10 +1,13 @@
+import * as charts from './modules/charts.js';
+import * as dialog from './modules/dialog.js';
+import * as filters from './modules/filters.js';
+import * as reports from './modules/reports.js';
+import * as slider from './modules/slider.js';
 import * as state from './modules/state.js';
+import * as table from './modules/table.js';
 import * as teachers from './modules/teachers.js';
 import * as ui from './modules/ui.js';
-import * as filters from './modules/filters.js';
-import * as table from './modules/table.js';
-import * as dialog from './modules/dialog.js';
-import * as slider from './modules/slider.js';
+import './scss/style.scss';
 
 let teachersList;
 let favoritesList;
@@ -19,7 +22,7 @@ function renderTeachers() {
     teachersList,
     state.getFilteredTeachers(),
     state.getFavorites(),
-    onTeacherCardClick,
+    onTeacherCardClick
   );
 }
 
@@ -50,12 +53,19 @@ function renderUI() {
   renderTeachers();
   renderFavorites();
   table.updateTable(state.getTeachers());
+
+  const currentTeachers = state.getFilteredTeachers();
+  charts.updateChart(currentTeachers);
+  reports.updateReports(currentTeachers);
 }
 
 function onFilterChange() {
   const filtered = filters.applyFilters(state.getTeachers(), state.getFavorites());
   state.setFilteredTeachers(filtered);
   renderTeachers();
+
+  charts.updateChart(filtered);
+  reports.updateReports(filtered);
 }
 
 async function fetchLocalTeachers() {
@@ -111,18 +121,37 @@ function onAddTeacher(formData) {
   return newTeacher;
 }
 
+function setupTabSwitching() {
+  const tabButtons = document.querySelectorAll('.statistics__tab');
+  const panes = document.querySelectorAll('.statistics__pane');
+
+  tabButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const targetTab = button.dataset.tab;
+
+      tabButtons.forEach((btn) => btn.classList.remove('statistics__tab--active'));
+      button.classList.add('statistics__tab--active');
+
+      panes.forEach((pane) => pane.classList.remove('statistics__pane--active'));
+      document.getElementById(`${targetTab}-pane`).classList.add('statistics__pane--active');
+
+      if (targetTab === 'reports') {
+        reports.initReportsForTab();
+      }
+    });
+  });
+}
+
 async function init() {
-  const [localTeachers, externalUsers] = await Promise.all([
-    fetchLocalTeachers(),
-    fetchUsers(),
-  ]);
+  console.log('init');
+  const [localTeachers, externalUsers] = await Promise.all([fetchLocalTeachers(), fetchUsers()]);
 
   const processedExternalUsers = teachers.initializeTeachers(externalUsers, []);
 
   const allTeachers = [...localTeachers, ...processedExternalUsers];
 
   state.setTeachers(allTeachers);
-  state.loadCustomTeachers();
+  // state.loadCustomTeachers();
   state.loadFavorites();
 
   teachersList = document.getElementById('teachers-list');
@@ -162,7 +191,7 @@ async function init() {
     sexFilter,
     onlyPhotoCheckbox,
     onlyFavoritesCheckbox,
-    searchInput,
+    searchInput
   );
   table.initTable(statisticsTable, statisticsPagination);
   dialog.initDialogs(
@@ -171,7 +200,7 @@ async function init() {
     closeAddTeacherDialogBtn,
     teacherInfoDialog,
     closeInfoDialogBtn,
-    addTeacherForm,
+    addTeacherForm
   );
 
   dialog.setDialogHandlers({
@@ -190,7 +219,12 @@ async function init() {
   slider.setupSlider();
   table.setupTableSorting();
 
+  charts.initCharts();
+
+  setupTabSwitching();
+  reports.setupReportTabs();
+
   renderUI();
 }
 
-export default init;
+document.addEventListener('DOMContentLoaded', init);

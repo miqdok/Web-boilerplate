@@ -1,65 +1,68 @@
+import _ from 'lodash';
+
 const COURSES = [
-  "Mathematics",
-  "Physics",
-  "English",
-  "Computer Science",
-  "Dancing",
-  "Chess",
-  "Biology",
-  "Chemistry",
-  "Law",
-  "Art",
-  "Medicine",
-  "Statistics",
+  'Mathematics',
+  'Physics',
+  'English',
+  'Computer Science',
+  'Dancing',
+  'Chess',
+  'Biology',
+  'Chemistry',
+  'Law',
+  'Art',
+  'Medicine',
+  'Statistics',
 ];
 
 export const PHONE_PREFIXES = {
-  Australia: "61",
-  Canada: "1",
-  Denmark: "45",
-  Finland: "358",
-  France: "33",
-  Germany: "49",
-  Iran: "98",
-  Ireland: "353",
-  Netherlands: "31",
-  "New Zealand": "64",
-  Norway: "47",
-  Spain: "34",
-  Switzerland: "41",
-  Turkey: "90",
-  Ukraine: "380",
-  "United States": "1",
+  Australia: '61',
+  Canada: '1',
+  Denmark: '45',
+  Finland: '358',
+  France: '33',
+  Germany: '49',
+  Iran: '98',
+  Ireland: '353',
+  Netherlands: '31',
+  'New Zealand': '64',
+  Norway: '47',
+  Spain: '34',
+  Switzerland: '41',
+  Turkey: '90',
+  Ukraine: '380',
+  'United States': '1',
 };
 
 const DEFAULT_TIMEZONE = {
-  offset: "+0:00",
-  description: "Unknown",
+  offset: '+0:00',
+  description: 'Unknown',
 };
 
 let generatedIdCounter = 1;
 
 function logFallback(event, details = {}) {
-  if (Object.keys(details).length > 0) {
+  if (!_.isEmpty(details)) {
+    // eslint-disable-next-line no-console
     console.debug(`[formatUsers:fallback] ${event}`, details);
   } else {
+    // eslint-disable-next-line no-console
     console.debug(`[formatUsers:fallback] ${event}`);
   }
 }
 
 function isValidString(value) {
-  return typeof value === "string" && value.trim().length > 0;
+  return typeof value === 'string' && value.trim().length > 0;
 }
 
 function capitalize(word) {
-  if (!word) return "";
+  if (!word) return '';
   return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
 }
 
 function getRandomItem(array) {
-  if (!Array.isArray(array) || array.length === 0) return "";
-  const index = Math.floor(Math.random() * array.length);
-  return array[index];
+  if (!Array.isArray(array) || array.length === 0) return '';
+  return _.sample(array);
 }
 
 function getRandomNumber(min, max) {
@@ -79,7 +82,7 @@ function calculateAge(birthDate) {
   const monthDiff = today.getMonth() - birth.getMonth();
 
   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-    age--;
+    age -= 1;
   }
 
   return age;
@@ -88,14 +91,14 @@ function calculateAge(birthDate) {
 function getRandomColor() {
   const hex = Math.floor(Math.random() * 0xffffff)
     .toString(16)
-    .padStart(6, "0");
+    .padStart(6, '0');
   return `#${hex}`;
 }
 
 function normalizePhoneNumber(phone, country) {
   if (!isValidString(phone)) return null;
 
-  const digitsOnly = phone.replace(/\D+/g, "");
+  const digitsOnly = phone.replace(/\D+/g, '');
   if (!digitsOnly) return null;
 
   const prefix = PHONE_PREFIXES[country];
@@ -105,7 +108,7 @@ function normalizePhoneNumber(phone, country) {
 
   let national = digitsOnly;
 
-  if (national.startsWith("00")) {
+  if (national.startsWith('00')) {
     national = national.slice(2);
   }
 
@@ -113,7 +116,7 @@ function normalizePhoneNumber(phone, country) {
     national = national.slice(prefix.length);
   }
 
-  national = national.replace(/^0+/, "");
+  national = national.replace(/^0+/, '');
 
   if (national.length < 6) {
     national = digitsOnly.slice(-6);
@@ -128,36 +131,61 @@ function generatePhoneNumber(country) {
   return prefix ? `+${prefix}${randomDigits}` : `+${randomDigits}`;
 }
 
-export function formatUsers(randomUserMock = [], additionalUsers = []) {
-  console.log("[formatUsers] randomUserMock", randomUserMock.length);
-  console.log("[formatUsers] additionalUsers", additionalUsers.length);
+function finalizeUser(user) {
+  const gender = user.gender || 'Unknown';
+  const title = user.title || 'Mr';
+  const fullName = user.full_name || 'Unknown Person';
+  const city = user.city || 'Unknown City';
+  const state = user.state || 'Unknown State';
+  const country = user.country || 'Unknown Country';
+  const coordinates = user.coordinates || { latitude: '0', longitude: '0' };
+  const timezone = user.timezone || { ...DEFAULT_TIMEZONE };
+  const course = isValidString(user.course)
+    ? user.course
+    : getRandomItem(COURSES);
+  const bgColor = isValidString(user.bg_color) && /^#[0-9a-fA-F]{6}$/.test(user.bg_color)
+    ? user.bg_color
+    : getRandomColor();
+  const note = isValidString(user.note) ? user.note : 'Note Pending';
+  const favorite = Boolean(user.favorite);
+  const pictureLarge = isValidString(user.picture_large)
+    ? user.picture_large
+    : 'https://randomuser.me/api/portraits/men/0.jpg';
+  const pictureThumbnail = isValidString(user.picture_thumbnail)
+    ? user.picture_thumbnail
+    : 'https://randomuser.me/api/portraits/thumb/men/0.jpg';
 
-  const allUsers = [
-    ...(Array.isArray(randomUserMock) ? randomUserMock : []),
-    ...(Array.isArray(additionalUsers) ? additionalUsers : []),
-  ];
+  return {
+    gender,
+    title,
+    full_name: fullName,
+    city,
+    state,
+    country,
+    postcode: user.postcode ?? null,
+    coordinates,
+    timezone,
+    email: user.email,
+    b_date: user.b_date,
+    age: user.age,
+    phone: user.phone,
+    picture_large: pictureLarge,
+    picture_thumbnail: pictureThumbnail,
+    id: user.id,
+    favorite,
+    course,
+    bg_color: bgColor,
+    note,
+  };
+}
 
-  const normalizedUsers = allUsers.map(normalizeUser);
-  const dedupeEvents = [];
-  const dedupedUsers = removeDuplicates(normalizedUsers, dedupeEvents);
-  const finalUsers = dedupedUsers.map(finalizeUser);
-
-  if (dedupeEvents.length) {
-    dedupeEvents.forEach((event) => {
-      console.log(
-        "[formatUsers] merged duplicate",
-        `matched=${event.matchedBy}`,
-        `kept="${event.kept.full_name || "unknown"}"(${
-          event.kept.id || "no-id"
-        })`,
-        `incoming="${event.incoming.full_name || "unknown"}"(${
-          event.incoming.id || "no-id"
-        })`
-      );
-    });
-  }
-
-  return finalUsers;
+function formatLocation(value) {
+  if (!value || typeof value !== 'string') return null;
+  return value
+    .trim()
+    .split(/\s+/)
+    .map((part) => part.split('-').map(capitalize).join('-'))
+    .join(' ');
 }
 
 function normalizeUser(rawUser = {}) {
@@ -166,8 +194,8 @@ function normalizeUser(rawUser = {}) {
     if (rawUser.name.full) {
       fullName = rawUser.name.full;
     } else if (rawUser.name.first || rawUser.name.last) {
-      const first = rawUser.name.first || "";
-      const last = rawUser.name.last || "";
+      const first = rawUser.name.first || '';
+      const last = rawUser.name.last || '';
       fullName = `${first} ${last}`.trim();
     }
   }
@@ -176,102 +204,102 @@ function normalizeUser(rawUser = {}) {
     fullName = fullName
       .trim()
       .split(/\s+/)
-      .map((part) => part.split("-").map(capitalize).join("-"))
-      .join(" ");
+      .map((part) => part.split('-').map(capitalize).join('-'))
+      .join(' ');
   }
 
   const gender = rawUser.gender ? capitalize(rawUser.gender.trim()) : null;
-  const title = rawUser.title || rawUser.name?.title;
+  const title = rawUser.title || (rawUser.name && rawUser.name.title);
   const cleanTitle = title ? capitalize(title.trim()) : null;
 
-  const city = rawUser.city || rawUser.location?.city;
-  const state = rawUser.state || rawUser.location?.state;
-  const country = rawUser.country || rawUser.location?.country;
-  const postcode = rawUser.postcode || rawUser.location?.postcode;
+  const city = rawUser.city || (rawUser.location && rawUser.location.city);
+  const state = rawUser.state || (rawUser.location && rawUser.location.state);
+  const country = rawUser.country || (rawUser.location && rawUser.location.country);
+  const postcode = rawUser.postcode || (rawUser.location && rawUser.location.postcode);
 
-  let coordinates = rawUser.coordinates || rawUser.location?.coordinates;
-  if (!coordinates || typeof coordinates !== "object") {
-    logFallback("coordinates_missing", { received: coordinates });
-    coordinates = { latitude: "0", longitude: "0" };
+  let coordinates = rawUser.coordinates || (rawUser.location && rawUser.location.coordinates);
+  if (!coordinates || typeof coordinates !== 'object') {
+    logFallback('coordinates_missing', { received: coordinates });
+    coordinates = { latitude: '0', longitude: '0' };
   } else {
     if (!coordinates.latitude) {
-      logFallback("latitude_missing", { received: coordinates.latitude });
-      coordinates.latitude = "0";
+      logFallback('latitude_missing', { received: coordinates.latitude });
+      coordinates.latitude = '0';
     }
     if (!coordinates.longitude) {
-      logFallback("longitude_missing", { received: coordinates.longitude });
-      coordinates.longitude = "0";
+      logFallback('longitude_missing', { received: coordinates.longitude });
+      coordinates.longitude = '0';
     }
   }
 
-  let timezone = rawUser.timezone || rawUser.location?.timezone;
-  if (!timezone || typeof timezone !== "object") {
-    logFallback("timezone_missing", { received: timezone });
+  let timezone = rawUser.timezone || (rawUser.location && rawUser.location.timezone);
+  if (!timezone || typeof timezone !== 'object') {
+    logFallback('timezone_missing', { received: timezone });
     timezone = { ...DEFAULT_TIMEZONE };
   } else {
     if (!timezone.offset) {
-      logFallback("timezone_offset_missing", { received: timezone.offset });
+      logFallback('timezone_offset_missing', { received: timezone.offset });
       timezone.offset = DEFAULT_TIMEZONE.offset;
     }
     if (!timezone.description) {
-      logFallback("timezone_description_missing", {
+      logFallback('timezone_description_missing', {
         received: timezone.description,
       });
       timezone.description = DEFAULT_TIMEZONE.description;
     }
   }
 
-  const birthDateRaw = rawUser.b_date || rawUser.b_day || rawUser.dob?.date;
+  const birthDateRaw = rawUser.b_date || rawUser.b_day || (rawUser.dob && rawUser.dob.date);
   let birthDate;
   if (birthDateRaw) {
     const parsed = new Date(birthDateRaw);
-    if (!isNaN(parsed.getTime())) {
+    if (!Number.isNaN(parsed.getTime())) {
       birthDate = parsed.toISOString();
     } else {
-      logFallback("birth_date_invalid", { received: birthDateRaw });
+      logFallback('birth_date_invalid', { received: birthDateRaw });
       birthDate = getRandomDate().toISOString();
     }
   } else {
-    logFallback("birth_date_missing", { received: birthDateRaw });
+    logFallback('birth_date_missing', { received: birthDateRaw });
     birthDate = getRandomDate().toISOString();
   }
 
-  let age = rawUser.age || rawUser.dob?.age;
-  if (typeof age !== "number" || isNaN(age) || age < 0) {
+  let age = rawUser.age || (rawUser.dob && rawUser.dob.age);
+  if (typeof age !== 'number' || Number.isNaN(age) || age < 0) {
     if (birthDate) {
       age = calculateAge(birthDate);
     } else {
       age = getRandomNumber(22, 65);
-      logFallback("age_generated", {
+      logFallback('age_generated', {
         generated: age,
         receivedAge: rawUser.age,
       });
     }
   }
 
-  let email = rawUser.email;
-  if (!email || !email.includes("@")) {
+  let { email } = rawUser;
+  if (!email || !email.includes('@')) {
     if (fullName) {
       const safeName = fullName
         .toLowerCase()
-        .replace(/[^a-z0-9]+/g, ".")
-        .replace(/^\\.|\\.$/, "");
+        .replace(/[^a-z0-9]+/g, '.')
+        .replace(/^\\.|\\.$/, '');
       if (safeName) {
         email = `${safeName}@example.com`;
-        logFallback("email_generated_from_name", { email });
+        logFallback('email_generated_from_name', { email });
       } else {
         email = `user${generatedIdCounter}.${getRandomNumber(
           100,
-          999
+          999,
         )}@example.com`;
-        logFallback("email_random_generated", { email });
+        logFallback('email_random_generated', { email });
       }
     } else {
       email = `user${generatedIdCounter}.${getRandomNumber(
         100,
-        999
+        999,
       )}@example.com`;
-      logFallback("email_random_generated", { email });
+      logFallback('email_random_generated', { email });
     }
   } else {
     email = email.trim().toLowerCase();
@@ -281,26 +309,26 @@ function normalizeUser(rawUser = {}) {
   let phone = normalizePhoneNumber(phoneSource, country);
   if (!phone) {
     phone = generatePhoneNumber(country);
-    logFallback("phone_generated", { country, received: phoneSource, phone });
+    logFallback('phone_generated', { country, received: phoneSource, phone });
   }
 
-  let pictureLarge = rawUser.picture_large || rawUser.picture?.large;
+  let pictureLarge = rawUser.picture_large || (rawUser.picture && rawUser.picture.large);
   if (!isValidString(pictureLarge)) {
-    const folder = gender?.toLowerCase() === "female" ? "women" : "men";
+    const folder = gender && gender.toLowerCase() === 'female' ? 'women' : 'men';
     const index = Math.floor(Math.random() * 90);
     pictureLarge = `https://randomuser.me/api/portraits/${folder}/${index}.jpg`;
-    logFallback("picture_large_generated", { gender, url: pictureLarge });
+    logFallback('picture_large_generated', { gender, url: pictureLarge });
   } else {
     pictureLarge = pictureLarge.trim();
   }
 
-  let pictureThumbnail =
-    rawUser.picture_thumbnail || rawUser.picture?.thumbnail;
+  let pictureThumbnail = rawUser.picture_thumbnail
+    || (rawUser.picture && rawUser.picture.thumbnail);
   if (!isValidString(pictureThumbnail)) {
-    const folder = gender?.toLowerCase() === "female" ? "women" : "men";
+    const folder = gender && gender.toLowerCase() === 'female' ? 'women' : 'men';
     const index = Math.floor(Math.random() * 90);
     pictureThumbnail = `https://randomuser.me/api/portraits/thumb/${folder}/${index}.jpg`;
-    logFallback("picture_thumbnail_generated", {
+    logFallback('picture_thumbnail_generated', {
       gender,
       url: pictureThumbnail,
     });
@@ -308,12 +336,12 @@ function normalizeUser(rawUser = {}) {
     pictureThumbnail = pictureThumbnail.trim();
   }
 
-  let id = rawUser.id;
-  if (id && typeof id === "object") {
+  let { id } = rawUser;
+  if (id && typeof id === 'object') {
     const parts = [id.name, id.value].filter(isValidString);
-    id = parts.join("") || id.value || id.id;
+    id = parts.join('') || id.value || id.id;
   }
-  if (id && typeof id === "string") {
+  if (id && typeof id === 'string') {
     id = id.trim();
     if (!id || /undefined|null|nan/i.test(id)) {
       id = null;
@@ -323,35 +351,36 @@ function normalizeUser(rawUser = {}) {
     id = rawUser.uuid || rawUser.userId;
   }
   if (!id || !isValidString(id)) {
-    id = `user_${generatedIdCounter++}`;
-    logFallback("id_generated", { generated: id });
+    id = `user_${generatedIdCounter}`;
+    generatedIdCounter += 1;
+    logFallback('id_generated', { generated: id });
   } else {
     id = String(id).trim();
   }
 
-  let course = rawUser.course;
+  let { course } = rawUser;
   if (!isValidString(course)) {
     course = getRandomItem(COURSES);
-    logFallback("course_randomized", { course });
+    logFallback('course_randomized', { course });
   } else {
     const trimmed = course.trim();
     const match = COURSES.find(
-      (item) => item.toLowerCase() === trimmed.toLowerCase()
+      (item) => item.toLowerCase() === trimmed.toLowerCase(),
     );
     if (match) {
       course = match;
     } else {
       course = trimmed
         .split(/\s+/)
-        .map((part) => part.split("-").map(capitalize).join("-"))
-        .join(" ");
+        .map((part) => part.split('-').map(capitalize).join('-'))
+        .join(' ');
     }
   }
 
   let bgColor = rawUser.bg_color;
   if (!isValidString(bgColor) || !/^#[0-9a-fA-F]{6}$/.test(bgColor.trim())) {
     bgColor = getRandomColor();
-    logFallback("bg_color_generated", {
+    logFallback('bg_color_generated', {
       color: bgColor,
       received: rawUser.bg_color,
     });
@@ -359,10 +388,10 @@ function normalizeUser(rawUser = {}) {
     bgColor = bgColor.trim();
   }
 
-  let note = rawUser.note;
+  let { note } = rawUser;
   if (!isValidString(note)) {
-    note = "Note Pending";
-    logFallback("note_default", { received: rawUser.note });
+    note = 'Note Pending';
+    logFallback('note_default', { received: rawUser.note });
   } else {
     const trimmed = note.trim();
     note = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
@@ -394,13 +423,20 @@ function normalizeUser(rawUser = {}) {
   };
 }
 
-function formatLocation(value) {
-  if (!value || typeof value !== "string") return null;
-  return value
-    .trim()
-    .split(/\s+/)
-    .map((part) => part.split("-").map(capitalize).join("-"))
-    .join(" ");
+function mergeUsers(primary, secondary) {
+  const merged = _.merge({}, secondary, primary);
+
+  if (secondary.id && !secondary.id.startsWith('user_')) {
+    merged.id = secondary.id;
+  } else if (primary.id && !primary.id.startsWith('user_')) {
+    merged.id = primary.id;
+  } else if (secondary.id) {
+    merged.id = secondary.id;
+  } else {
+    merged.id = primary.id;
+  }
+
+  return merged;
 }
 
 function removeDuplicates(users, events = []) {
@@ -409,7 +445,7 @@ function removeDuplicates(users, events = []) {
   const seenEmails = new Map();
   const seenNames = new Map();
 
-  users.forEach((user) => {
+  _.forEach(users, (user) => {
     const idKey = user.id ? user.id.toLowerCase() : null;
     const emailKey = user.email ? user.email.toLowerCase() : null;
     const nameKey = user.full_name ? user.full_name.toLowerCase() : null;
@@ -461,67 +497,37 @@ function removeDuplicates(users, events = []) {
   return result;
 }
 
-function mergeUsers(primary, secondary) {
-  const merged = { ...secondary, ...primary };
+export default function formatUsers(randomUserMock = [], additionalUsers = []) {
+  // eslint-disable-next-line no-console
+  console.log('[formatUsers] randomUserMock', randomUserMock.length);
+  // eslint-disable-next-line no-console
+  console.log('[formatUsers] additionalUsers', additionalUsers.length);
 
-  if (secondary.id && !secondary.id.startsWith("user_")) {
-    merged.id = secondary.id;
-  } else if (primary.id && !primary.id.startsWith("user_")) {
-    merged.id = primary.id;
-  } else if (secondary.id) {
-    merged.id = secondary.id;
-  } else {
-    merged.id = primary.id;
+  const allUsers = _.compact([
+    Array.isArray(randomUserMock) ? randomUserMock : [],
+    Array.isArray(additionalUsers) ? additionalUsers : [],
+  ]).flat();
+
+  const normalizedUsers = _.map(allUsers, normalizeUser);
+  const dedupeEvents = [];
+  const dedupedUsers = removeDuplicates(normalizedUsers, dedupeEvents);
+  const finalUsers = _.map(dedupedUsers, finalizeUser);
+
+  if (dedupeEvents.length) {
+    _.forEach(dedupeEvents, (event) => {
+      // eslint-disable-next-line no-console
+      console.log(
+        '[formatUsers] merged duplicate',
+        `matched=${event.matchedBy}`,
+        `kept="${event.kept.full_name || 'unknown'}"(${
+          event.kept.id || 'no-id'
+        })`,
+        `incoming="${event.incoming.full_name || 'unknown'}"(${
+          event.incoming.id || 'no-id'
+        })`,
+      );
+    });
   }
 
-  return merged;
-}
-
-function finalizeUser(user) {
-  const gender = user.gender || "Unknown";
-  const title = user.title || "Mr";
-  const fullName = user.full_name || "Unknown Person";
-  const city = user.city || "Unknown City";
-  const state = user.state || "Unknown State";
-  const country = user.country || "Unknown Country";
-  const coordinates = user.coordinates || { latitude: "0", longitude: "0" };
-  const timezone = user.timezone || { ...DEFAULT_TIMEZONE };
-  const course = isValidString(user.course)
-    ? user.course
-    : getRandomItem(COURSES);
-  const bgColor =
-    isValidString(user.bg_color) && /^#[0-9a-fA-F]{6}$/.test(user.bg_color)
-      ? user.bg_color
-      : getRandomColor();
-  const note = isValidString(user.note) ? user.note : "Note Pending";
-  const favorite = Boolean(user.favorite);
-  const pictureLarge = isValidString(user.picture_large)
-    ? user.picture_large
-    : "https://randomuser.me/api/portraits/men/0.jpg";
-  const pictureThumbnail = isValidString(user.picture_thumbnail)
-    ? user.picture_thumbnail
-    : "https://randomuser.me/api/portraits/thumb/men/0.jpg";
-
-  return {
-    gender,
-    title,
-    full_name: fullName,
-    city,
-    state,
-    country,
-    postcode: user.postcode ?? null,
-    coordinates,
-    timezone,
-    email: user.email,
-    b_date: user.b_date,
-    age: user.age,
-    phone: user.phone,
-    picture_large: pictureLarge,
-    picture_thumbnail: pictureThumbnail,
-    id: user.id,
-    favorite,
-    course,
-    bg_color: bgColor,
-    note,
-  };
+  return finalUsers;
 }

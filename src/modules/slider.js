@@ -41,7 +41,7 @@ export function setupSlider() {
 
   if (cards.length === 0) return;
 
-  const getCardWidth = () => cards[0]?.getBoundingClientRect().width || 0;
+  const getCardWidth = () => (cards[0] && cards[0].getBoundingClientRect().width) || 0;
 
   const getVisibleCount = () => {
     const containerWidth = slider.clientWidth;
